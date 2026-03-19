@@ -1,0 +1,34 @@
+@page "/word-frequency"
+@rendermode InteractiveServer
+
+<h3>Word Frequency Counter</h3>
+
+<input @bind="inputText" placeholder="Enter text..." />
+<button @onclick="CountWords">Analyze</button>
+
+<ul>
+    @foreach (var entry in wordCounts)
+    {
+        <li>@entry.Key: @entry.Value</li>
+    }
+</ul>
+
+@code {
+    private string inputText = "";
+    private Dictionary<string, int> wordCounts = new();
+
+    private void CountWords()
+    {
+        wordCounts.Clear();
+        var words = inputText.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+
+        foreach (var word in words)
+        {
+            var cleanWord = word.ToLower();
+            if (wordCounts.ContainsKey(cleanWord))
+                wordCounts[cleanWord]++;
+            else
+                wordCounts[cleanWord] = 1;
+        }
+    }
+}

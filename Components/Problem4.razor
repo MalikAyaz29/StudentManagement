@@ -1,0 +1,49 @@
+@page "/lru-cache"
+@rendermode InteractiveServer
+<h3>LRU Cache</h3>
+<button @onclick="TestCache">Run Cache Test</button>
+<p>@log</p>
+
+@code {
+    private int capacity = 2;
+    private Dictionary<int, LinkedListNode<(int Key, int Value)>> map = new();
+    private LinkedList<(int Key, int Value)> list = new();
+    private string log = "";
+
+    public int Get(int key)
+    {
+        if (!map.ContainsKey(key)) return -1;
+
+        var node = map[key];
+        list.Remove(node);
+        list.AddFirst(node);
+        return node.Value.Value;
+    }
+
+    public void Put(int key, int value)
+    {
+        if (map.ContainsKey(key))
+        {
+            list.Remove(map[key]);
+        }
+        else if (map.Count >= capacity)
+        {
+            var last = list.Last;
+            map.Remove(last.Value.Key);
+            list.RemoveLast();
+        }
+
+        var newNode = list.AddFirst((key, value));
+        map[key] = newNode;
+    }
+
+    private void TestCache()
+    {
+        Put(1, 10);
+        Put(2, 20);
+        int val1 = Get(1); // returns 10
+        Put(3, 30);        // evicts key 2
+        int val2 = Get(2); // returns -1
+        log = $"Key 1: {val1}, Key 2: {val2}";
+    }
+}

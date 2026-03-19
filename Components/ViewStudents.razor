@@ -1,0 +1,45 @@
+﻿@page "/view"
+@rendermode InteractiveServer
+@using StudentManagement.Models
+@using StudentManagement.Services
+@inject StudentService Service
+
+<h3>Student Records</h3>
+
+<button class="btn btn-primary mb-3" @onclick="LoadData">Load Students from JSON</button>
+
+@if (Service.Students == null || Service.Students.Count == 0)
+{
+    <p>No students found. Click the button to load data.</p>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Age</th>
+                <th>Department</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var s in Service.Students)
+            {
+                <tr>
+                    <td>@s.Id</td>
+                    <td>@s.Name</td>
+                    <td>@s.Age</td>
+                    <td>@s.Department</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+@code {
+    private async Task LoadData()
+    {
+        await Service.LoadStudents();
+    }
+}

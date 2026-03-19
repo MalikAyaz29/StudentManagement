@@ -1,0 +1,13 @@
+﻿@page "/update"
+@inject StudentService Service
+@rendermode InteractiveServer
+<h3>Update Student</h3>
+<input @bind="upS.Id" placeholder="ID to find" type="number" />
+<input @bind="upS.Name" placeholder="New Name" />
+<input @bind="upS.Age" placeholder="New Age" type="number" />
+<input @bind="upS.Department" placeholder="New Dept" />
+<button @onclick="() => Service.UpdateStudent(upS)">Update Student</button>
+
+@code {
+	Student upS = new();
+}

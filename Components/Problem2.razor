@@ -1,0 +1,34 @@
+@page "/sliding-window"
+@rendermode InteractiveServer
+
+<h3>Sliding Window Maximum</h3>
+
+<button @onclick="CalculateMax">Run Example</button>
+
+<p>Results: @string.Join(", ", results)</p>
+
+@code {
+    private int[] nums = { 1, 3, -1, -3, 5, 3, 6, 7 };
+    private int k = 3;
+    private List<int> results = new();
+
+    private void CalculateMax()
+    {
+        results.Clear();
+        var deque = new LinkedList<int>();
+
+        for (int i = 0; i < nums.Length; i++)
+        {
+            if (deque.Count > 0 && deque.First.Value <= i - k)
+                deque.RemoveFirst();
+
+            while (deque.Count > 0 && nums[deque.Last.Value] < nums[i])
+                deque.RemoveLast();
+
+            deque.AddLast(i);
+
+            if (i >= k - 1)
+                results.Add(nums[deque.First.Value]);
+        }
+    }
+}

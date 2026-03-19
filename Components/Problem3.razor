@@ -1,0 +1,34 @@
+@page "/two-sum"
+@rendermode InteractiveServer
+
+
+<h3>Two-Sum Pairs</h3>
+
+<button @onclick="FindPairs">Find Pairs for Target 10</button>
+
+@foreach (var pair in pairs)
+{
+    <p>(@pair.Item1, @pair.Item2)</p>
+}
+
+@code {
+    private int[] numbers = { 2, 7, 11, 15, 3, 8, 5, 5 };
+    private int target = 10;
+    private List<(int, int)> pairs = new();
+
+    private void FindPairs()
+    {
+        pairs.Clear();
+        var seen = new HashSet<int>();
+
+        foreach (var num in numbers)
+        {
+            int complement = target - num;
+            if (seen.Contains(complement))
+            {
+                pairs.Add((complement, num));
+            }
+            seen.Add(num);
+        }
+    }
+}

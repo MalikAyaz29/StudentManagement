@@ -1,0 +1,11 @@
+﻿@page "/remove"
+@inject StudentService Service
+@rendermode InteractiveServer
+
+<h3>Remove Student</h3>
+<input @bind="targetId" placeholder="Enter ID to Delete" type="number" />
+<button @onclick="() => Service.RemoveStudent(targetId)">Delete</button>
+
+@code {
+	int targetId;
+}

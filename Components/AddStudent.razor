@@ -1,0 +1,15 @@
+﻿@page "/add"
+@inject StudentService Service
+@rendermode InteractiveServer
+
+<h3>Add Student</h3>
+<input @bind="newS.Id" placeholder="ID" type="number" />
+<input @bind="newS.Name" placeholder="Name" />
+<input @bind="newS.Age" placeholder="Age" type="number" />
+<input @bind="newS.Department" placeholder="Dept" />
+<button @onclick="Save">Save</button>
+
+@code {
+    Student newS = new();
+    void Save() { Service.AddStudent(newS); newS = new(); }
+}
